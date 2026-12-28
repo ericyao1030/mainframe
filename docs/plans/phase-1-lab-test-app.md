@@ -577,7 +577,7 @@ same number. It never uses `sudo` or changes a setting.
 
 Written for the owner standing at a lab computer. No code, so no test.
 
-- [ ] **Step 1: write it** from the spec's "Lab instructions" and "If a result is
+- [x] **Step 1: write it** from the spec's "Lab instructions" and "If a result is
   bad", in this order:
   1. Which file to download for which computer, using the three names from the spec.
   2. "Rehearse first" on the owner's Mac, marked as not a lab result.
