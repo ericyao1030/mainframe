@@ -321,7 +321,7 @@ Each task here creates only the files it lists.
 4. Always, in a `finally`: if the shell has not closed, stop it with
    `kill('SIGKILL')` and wait for `onExit`. Then remove the folder.
 
-- [ ] **Step 1: write these tests, one at a time.** Most use a stand-in terminal with
+- [x] **Step 1: write these tests, one at a time.** Most use a stand-in terminal with
   `onData`, `onExit`, `write` and `kill`. Those marked "real" use `startShell` and
   `process.platform`.
 
@@ -338,7 +338,7 @@ Each task here creates only the files it lists.
   | stops the shell when time runs out | Abort with `new Error('did not finish in 30 seconds')`. Failed with that sentence, and `kill` was called once |
   | leaves nothing behind | After pass, fail and time-out, `tempFolder` is empty |
 
-- [ ] **Step 2: see each fail, then write the code** until all pass at 100% coverage.
+- [x] **Step 2: see each fail, then write the code** until all pass at 100% coverage.
 
 **Done when:** the real shell on this computer passes, and no shell is left running.
 **Commit:** `Add the shell check`
