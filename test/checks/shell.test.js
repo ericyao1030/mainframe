@@ -4,6 +4,7 @@ import { mkdtemp, readdir, readFile, realpath, rm, writeFile } from 'node:fs/pro
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
+import { clearInterval, setInterval } from 'node:timers';
 import { createShellCheck, shellCommand } from '../../src/checks/shell.js';
 import { startShell } from '../../src/checks/start-shell.js';
 
@@ -58,7 +59,18 @@ test('keeps no history even when closed politely (real)', real, async (t) => {
   const home = await makeFolder(t);
   const env = { ...shells.started[0].options.env, HOME: home };
   const shell = await startShell('/bin/bash', ['--noprofile', '--norc'], { cwd: home, env });
-  const ended = new Promise((resolve) => shell.onExit(resolve));
+  let closed = false;
+  const ended = new Promise((resolve) => {
+    shell.onExit(() => {
+      closed = true;
+      resolve();
+    });
+  });
+  // A shell left open would keep the whole test run waiting, so it is stopped even if the test fails.
+  t.after(async () => {
+    if (!closed) shell.kill('SIGKILL');
+    await ended;
+  });
   // Waiting for the answer means the shell has the command it would remember.
   await new Promise((resolve) => {
     let output = '';
@@ -68,7 +80,10 @@ test('keeps no history even when closed politely (real)', real, async (t) => {
     });
     shell.write('pwd\r');
   });
+  // The `bash` on a Mac can miss a SIGHUP that arrives just before it waits for typing, so repeat it.
   shell.kill('SIGHUP');
+  const repeat = setInterval(() => shell.kill('SIGHUP'), 100);
+  shell.onExit(() => clearInterval(repeat));
   await ended;
   assertEnded(shell.pid);
   assert.deepEqual(await readdir(home), []);
