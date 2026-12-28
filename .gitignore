@@ -162,3 +162,7 @@ vite.config.ts.timestamp-*
 # Private Claude Code files
 .claude/worktrees/
 .claude/settings.local.json
+
+# Packed lab test downloads
+/mainframe-lab-test-*.zip
+/mainframe-lab-test-*.tar.gz

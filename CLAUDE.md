@@ -13,6 +13,10 @@ Mainframe can delete real files, so these rules come first.
 
 - Tests and checks only touch a temporary folder they created. Never the home
   folder, the project folder or any real file.
+- One exception: when a person opens the lab test app, it may create its own
+  test file and `mainframe-practice` in the home folder, and its own settings
+  folder. It never changes anything already there. Automated tests still use
+  only temporary folders.
 - While developing, never try a destructive command on anything you did not
   create for that check.
 - Every command that deletes or overwrites shows what is affected and asks first.
@@ -57,8 +61,9 @@ Coverage is the share of code that the tests run.
 - It applies to lines, branches and functions in all code that can run without
   opening the app window.
 - The test command must fail below 100%, and must count files no test loads.
-- Only files that must touch the window, sound or input may be left out. Name
-  each one in the coverage settings, with the reason. Keep them thin.
+- Only thin files that must touch the window, sound or input, or that call
+  Electron directly, may be left out. Name each one in the coverage settings,
+  with the reason. Everything around them is still tested at 100%.
 - File operations are not left out. Test them in temporary folders.
 - Never leave out code just to reach 100%. Every test must check a result.
 
@@ -149,4 +154,9 @@ Every prompt must make sense to a session that remembers nothing: include the
 worktree, paths to the spec and plan, the one goal, the gates and when to ask.
 
 ## Commands
-None yet. Add install, run, test, lint and build commands here once they work.
+| Command | Does |
+|---|---|
+| `npm ci` | Install exactly the recorded versions |
+| `npm test` | Run all tests with coverage. Fails below 100% for lines, branches, functions or statements, and counts files no test loads |
+| `npm run lint` | Run ESLint, which spots mistakes without running the code |
+| `npm start` | Open the app. The owner only |

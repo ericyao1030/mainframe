@@ -1,0 +1,23 @@
+{
+  "name": "mainframe-lab-test",
+  "version": "0.1.0-lab-test-1",
+  "private": true,
+  "type": "module",
+  "main": "src/main.js",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "postinstall": "chmod +x node_modules/node-pty/prebuilds/darwin-*/spawn-helper",
+    "test": "c8 node --test \"test/**/*.test.js\"",
+    "lint": "eslint .",
+    "start": "electron ."
+  },
+  "allowScripts": { "node-pty@1.1.0": true },
+  "dependencies": { "node-pty": "1.1.0" },
+  "devDependencies": {
+    "@electron/packager": "20.3.1",
+    "@eslint/js": "10.0.1",
+    "c8": "12.0.0",
+    "electron": "45.8.2",
+    "eslint": "10.17.0"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "all": true,
+  "src": ["src"],
+  "include": ["src/**"],
+  "exclude": ["src/main.js", "src/preload.cjs", "src/window/window.js"],
+  "reasonsForLeavingOut": {
+    "src/main.js": "Calls Electron directly to open the window and connect the parts.",
+    "src/preload.cjs": "Calls Electron directly to pass the two allowed requests.",
+    "src/window/window.js": "Touches the window, sound and input."
+  },
+  "check-coverage": true,
+  "lines": 100,
+  "branches": 100,
+  "functions": 100,
+  "statements": 100,
+  "reporter": ["text"]
+}

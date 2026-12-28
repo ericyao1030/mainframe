@@ -196,7 +196,7 @@ marked **PAUSE** below.
 
 **Gives later tasks:** `npm ci`, `npm test`, `npm run lint` and every dependency.
 
-- [ ] **Step 1: write `package.json`.** Use exact versions, with no `^`:
+- [x] **Step 1: write `package.json`.** Use exact versions, with no `^`:
 
   ```json
   {
@@ -227,11 +227,11 @@ marked **PAUSE** below.
   `postinstall` fixes the `spawn-helper` trap. It also works on Linux, because the
   Mac files are in every copy of the package.
 
-- [ ] **Step 2: install.** Run `npm install`, then `npm ci`. Expect both to succeed,
+- [x] **Step 2: install.** Run `npm install`, then `npm ci`. Expect both to succeed,
   no warning about install scripts, and `ls -l
   node_modules/node-pty/prebuilds/darwin-*/spawn-helper` to show `-rwxr-xr-x` twice.
 
-- [ ] **Step 3: write the failing test** in `test/coverage-settings.test.js`. It stops
+- [x] **Step 3: write the failing test** in `test/coverage-settings.test.js`. It stops
   the left-out list from growing quietly:
 
   ```js
@@ -255,7 +255,7 @@ marked **PAUSE** below.
   Run `node --test test/coverage-settings.test.js`. Expect it to fail because
   `.c8rc.json` does not exist.
 
-- [ ] **Step 4: write `.c8rc.json`** with `"all": true`, `"src": ["src"]`,
+- [x] **Step 4: write `.c8rc.json`** with `"all": true`, `"src": ["src"]`,
   `"include": ["src/**"]`, the `exclude` list above, `"check-coverage": true`, the four
   100s, `"reporter": ["text"]` and these reasons:
 
@@ -265,18 +265,18 @@ marked **PAUSE** below.
   | `src/preload.cjs` | Calls Electron directly to pass the two allowed requests. |
   | `src/window/window.js` | Touches the window, sound and input. |
 
-- [ ] **Step 5: write `eslint.config.js`.** Ignore `out/` and `coverage/`. Use
+- [x] **Step 5: write `eslint.config.js`.** Ignore `out/` and `coverage/`. Use
   `js.configs.recommended` and no style rules. Name only the globals each place uses:
   `console`, `process`, `URL`, `setTimeout`, `clearTimeout`, `AbortController` for
   Node files, and `window`, `document`, `AudioContext` for `src/window/**`.
 
-- [ ] **Step 6: see the gate fail on purpose.** Create `src/unloaded.js` containing
+- [x] **Step 6: see the gate fail on purpose.** Create `src/unloaded.js` containing
   `export const pick = (yes) => (yes ? 1 : 2);`. `npm test` must fail with
   "does not meet global threshold (100%)" and list `unloaded.js`. Add an unused
   variable. `npm run lint` must fail with `no-unused-vars`. Delete the file. Both must
   now succeed. Record all four outputs.
 
-- [ ] **Step 7: update the documents.**
+- [x] **Step 7: update the documents.**
   - `CLAUDE.md`: make both changes in the spec's "Changes to `CLAUDE.md`", word for
     word. Under "Commands", replace "None yet…" with `npm ci`, `npm test`,
     `npm run lint` and `npm start` (owner only), and what each does. T13 adds the

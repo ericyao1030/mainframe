@@ -329,9 +329,12 @@ The owner has approved these. Any other needs asking first.
 | `xterm.js` | In the app | Drawing terminal output and full-screen programs |
 | `c8` | Building only | Measuring test coverage, including files no test loads |
 | `@electron/packager` | Building only | Turning the code into apps for Mac and Linux |
+| `eslint` | Building only | Spotting mistakes without running the code |
+| `@eslint/js` | Building only | Spotting mistakes without running the code |
 
 Tests use the runner built into Node, so that is not an extra dependency. The
-lint tool (which spots mistakes without running the code) is not chosen yet.
+lint tool (which spots mistakes without running the code) is ESLint, with its
+recommended rules and no style rules.
 
 ## Testing
 
