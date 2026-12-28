@@ -811,7 +811,7 @@ Action versions checked on 28 December 2026: `actions/checkout@v7`,
 `actions/setup-node@v7`, `actions/upload-artifact@v7` and
 `actions/download-artifact@v8`. Use no others.
 
-- [ ] **Step 1: write the workflow.** It runs `on: push`, for branches and tags. At
+- [x] **Step 1: write the workflow.** It runs `on: push`, for branches and tags. At
   the top: `permissions: contents: read`. Every job has `timeout-minutes: 20`, and
   every checkout has `persist-credentials: false`. Use Node `24`.
 
@@ -870,7 +870,7 @@ Action versions checked on 28 December 2026: `actions/checkout@v7`,
      --title "Mainframe lab test: $GITHUB_REF_NAME"
      --notes "This is a small test app, not Mainframe. Follow docs/lab-test.md."`
 
-- [ ] **Step 2: check what can be checked here.** The file is valid YAML
+- [x] **Step 2: check what can be checked here.** The file is valid YAML
   (`ruby -ryaml -e 'YAML.load_file(".github/workflows/build.yml")'`). Run the Mac
   commands up to and including `codesign --verify` in a temporary folder. Do **not**
   run `window.js` with the real app. Check the version comparison with `lab-test-1`

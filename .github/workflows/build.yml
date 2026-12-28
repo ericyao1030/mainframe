@@ -1,0 +1,160 @@
+# Checks every push, then builds the three downloads and tries each one.
+# A tag such as lab-test-1 also publishes them.
+name: Build
+
+on: push
+
+# Nothing here may change the repository, except the release job at the end.
+permissions:
+  contents: read
+
+# Naming bash also makes a step stop when any part of a pipe fails. GitHub's
+# unnamed default only looks at the last part.
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  check:
+    strategy:
+      # See the result on both systems, even when one fails.
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, macos-26]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      # On Linux this also compiles node-pty, which has no ready-made Linux files.
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+
+  build:
+    needs: check
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-26
+            archive: mainframe-lab-test-mac-apple.zip
+          - os: macos-26-intel
+            archive: mainframe-lab-test-mac-intel.zip
+          # The oldest Linux GitHub offers, so the app also runs on older computers.
+          - os: ubuntu-22.04
+            archive: mainframe-lab-test-linux.tar.gz
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    env:
+      ARCHIVE: ${{ matrix.archive }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run package
+
+      # Both steps below try the unpacked download, not the build folder, so a
+      # permission or link lost on the way is caught here and not in the lab.
+      - name: Make and try the Mac download
+        if: runner.os == 'macOS'
+        run: |
+          TRY="$RUNNER_TEMP/try"; mkdir "$TRY"
+          ditto -c -k --keepParent out/mainframe-lab-test-darwin-*/mainframe-lab-test.app "$ARCHIVE"
+          ditto -x -k "$ARCHIVE" "$TRY"
+          codesign --verify --deep --strict "$TRY/mainframe-lab-test.app"
+          APP="$TRY/mainframe-lab-test.app/Contents/MacOS/mainframe-lab-test"
+          ELECTRON_RUN_AS_NODE=1 "$APP" test-packed/shell.js "$TRY/mainframe-lab-test.app/Contents/Resources/app"
+          touch "$RUNNER_TEMP/before"
+          node test-packed/window.js "$APP"
+
+      # GitHub's Linux computers have no screen, so xvfb-run gives the app a pretend one.
+      - name: Make and try the Linux download
+        if: runner.os == 'Linux'
+        run: |
+          TRY="$RUNNER_TEMP/try"; mkdir "$TRY"
+          mv out/mainframe-lab-test-linux-x64 out/mainframe-lab-test-linux
+          tar -czf "$ARCHIVE" -C out mainframe-lab-test-linux
+          tar -xzf "$ARCHIVE" -C "$TRY"
+          APP="$TRY/mainframe-lab-test-linux"
+          ELECTRON_RUN_AS_NODE=1 "$APP/mainframe-lab-test" test-packed/shell.js "$APP/resources/app"
+          touch "$RUNNER_TEMP/before"
+          xvfb-run -a node test-packed/window.js "$APP/start-mainframe-lab-test"
+
+      # The file is squeezed already, so squeezing it again would only waste time.
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.archive }}
+          path: ${{ matrix.archive }}
+          if-no-files-found: error
+          compression-level: 0
+
+      # For information only: what the app leaves in someone's home folder. It is
+      # most useful when the window failed, so it runs then too, and it can never
+      # fail the build. GitHub's own `work` folder is left out.
+      - name: List files made while the window was open
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        timeout-minutes: 2
+        run: |
+          if [ ! -f "$RUNNER_TEMP/before" ]; then
+            echo "The window was never opened, so there is nothing to list."
+            exit 0
+          fi
+          find "$HOME" -path "$HOME/work" -prune -o -newer "$RUNNER_TEMP/before" -type f -print 2>/dev/null || true
+
+  release:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/lab-test-')
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    # Publishing needs this. No other job has it.
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # The app shows its version, so a photo from the lab can be traced to one build.
+      # The tag is read from the environment, never pasted into the script, because a
+      # tag's name could hold something the shell would run.
+      - name: Check that the version matches the tag
+        run: |
+          VERSION="$(jq -r .version package.json)"
+          if [ "0.1.0-$GITHUB_REF_NAME" != "$VERSION" ]; then
+            echo "::error::The tag $GITHUB_REF_NAME needs version 0.1.0-$GITHUB_REF_NAME, but package.json says $VERSION."
+            exit 1
+          fi
+
+      # GitHub wraps each kept file in a zip of its own. This takes that wrapper off
+      # and puts the three files side by side, just as they were built.
+      - uses: actions/download-artifact@v8
+        with:
+          path: downloads
+          merge-multiple: true
+
+      - name: Check that all three downloads are here
+        run: |
+          for FILE in mainframe-lab-test-mac-apple.zip mainframe-lab-test-mac-intel.zip mainframe-lab-test-linux.tar.gz; do
+            if [ ! -f "downloads/$FILE" ]; then
+              echo "::error::$FILE is missing, so nothing was published."
+              exit 1
+            fi
+          done
+
+      - name: Publish the test release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" downloads/* --verify-tag --prerelease \
+            --title "Mainframe lab test: $GITHUB_REF_NAME" \
+            --notes "This is a small test app, not Mainframe. Follow docs/lab-test.md."
