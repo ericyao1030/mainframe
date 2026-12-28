@@ -414,7 +414,7 @@ an empty folder. **Never use `rm`.**
 the flag `wx`, containing `{"savedProgress":"<text>"}`. Read it back and compare exactly. Remove it in a
 `finally`, but only if this check made it.
 
-- [ ] **Step 1: write these tests, one at a time.**
+- [x] **Step 1: write these tests, one at a time.**
 
   | Test | Must be true |
   |---|---|
@@ -424,7 +424,7 @@ the flag `wx`, containing `{"savedProgress":"<text>"}`. Read it back and compare
   | leaves a file with the same name alone | Failed, starting "could not save: ". That file is unchanged |
   | says when it cannot save | `settingsFolder` is inside a file. Failed, starting "could not save: " |
 
-- [ ] **Step 2: see each fail, then write the code** until all pass at 100% coverage.
+- [x] **Step 2: see each fail, then write the code** until all pass at 100% coverage.
 
 **Commit:** `Add the saved progress check`
 
