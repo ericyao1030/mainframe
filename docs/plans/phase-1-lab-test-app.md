@@ -558,7 +558,7 @@ same number. It never uses `sudo` or changes a setting.
 
 **Gives later tasks:** `isAllowedUrl(url, appFolder)` gives true or false.
 
-- [ ] **Step 1: write these tests, one at a time.** `appFolder` is
+- [x] **Step 1: write these tests, one at a time.** `appFolder` is
   `/Apps/Maya's é/app/src`. Build good addresses with `pathToFileURL`.
 
   | Test | Must be true |
@@ -567,7 +567,7 @@ same number. It never uses `sudo` or changes a setting.
   | refuses other files | `/etc/passwd`, `/Apps/Maya's é/app/src-other/x.js`, and a path using `..` or `%2e%2e` to get out: false |
   | refuses everything else | `https://example.com`, `http://localhost`, `ws://x`, `data:text/html,x`, `blob:x`, `file://server/x`, `not an address`, `''`: false, without throwing |
 
-- [ ] **Step 2: see each fail, then write the code** until all pass at 100% coverage.
+- [x] **Step 2: see each fail, then write the code** until all pass at 100% coverage.
 
 **Commit:** `Decide what the window may load`
 
