@@ -765,9 +765,9 @@ the folder given**, so the packed `node-pty` is the one tried. Run the shell che
 with the system's temporary folder. Print `process.versions.electron` and the result.
 End with 0 only if it Passed, otherwise 1.
 
-- [ ] **Step 1: see it fail.** Write only the import. Give it an empty temporary
+- [x] **Step 1: see it fail.** Write only the import. Give it an empty temporary
   folder, and expect an error naming the missing file and a non-zero ending.
-- [ ] **Step 2: finish it.** Given `.`, it prints a passed result and ends with 0.
+- [x] **Step 2: finish it.** Given `.`, it prints a passed result and ends with 0.
   Given the empty folder, it still ends with 1.
 
 **Commit:** `Add a script that tries the packed shell`
