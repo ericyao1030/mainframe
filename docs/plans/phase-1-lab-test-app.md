@@ -442,7 +442,7 @@ the flag `wx`, containing `{"savedProgress":"<text>"}`. Read it back and compare
 answer. If that answer is Failed, use it, because it may name a leftover file.
 Otherwise say Failed, "did not finish in 30 seconds". Clear every timer.
 
-- [ ] **Step 1: write these tests, one at a time.** Use `t.mock.timers`, so no test
+- [x] **Step 1: write these tests, one at a time.** Use `t.mock.timers`, so no test
   waits 30 seconds.
 
   | Test | Must be true |
@@ -455,7 +455,7 @@ Otherwise say Failed, "did not finish in 30 seconds". Clear every timer.
   | hides the home folder | Home is `/home/maya`. "cannot open /home/maya/a and /home/maya/b" becomes "cannot open ~/a and ~/b", for returned and thrown messages |
   | runs only once | A second `start()`, during or after the first, is refused with "The checks have already been started". No check runs again |
 
-- [ ] **Step 2: see each fail, then write the code** until all pass at 100% coverage.
+- [x] **Step 2: see each fail, then write the code** until all pass at 100% coverage.
 
 **Commit:** `Run the checks in order with a time limit`
 
