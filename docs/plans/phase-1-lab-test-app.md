@@ -386,7 +386,7 @@ copy to cause problems at an exact moment.
 Confirm with `lstat` that it is a folder. Remove it with `rmdir`, which works only on
 an empty folder. **Never use `rm`.**
 
-- [ ] **Step 1: write these tests, one at a time.**
+- [x] **Step 1: write these tests, one at a time.**
 
   | Test | Must be true |
   |---|---|
@@ -397,7 +397,7 @@ an empty folder. **Never use `rm`.**
   | fails if what was made is not a folder | `lstat` says so. Failed, "mainframe-practice is not a folder" |
   | fails when the home folder cannot be written to | `homeFolder` does not exist. Failed, starting "could not make mainframe-practice: " |
 
-- [ ] **Step 2: see each fail, then write the code** until all pass at 100% coverage.
+- [x] **Step 2: see each fail, then write the code** until all pass at 100% coverage.
 
 **Commit:** `Add the practice folder check`
 
