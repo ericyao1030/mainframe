@@ -640,10 +640,10 @@ Written for the owner standing at a lab computer. No code, so no test.
 
 Both files are left out of coverage, so they make no decisions.
 
-- [ ] **Step 1: write `src/preload.cjs`.** Use `contextBridge.exposeInMainWorld` to
+- [x] **Step 1: write `src/preload.cjs`.** Use `contextBridge.exposeInMainWorld` to
   offer `labTest` with only `getFacts` and `startChecks`. They call
   `ipcRenderer.invoke` with `'get-facts'` and `'start-checks'`, and pass nothing on.
-- [ ] **Step 2: write `src/main.js`.** It must:
+- [x] **Step 2: write `src/main.js`.** It must:
   - Set the settings folder to `mainframe-lab-test` inside `app.getPath('appData')`,
     before the app is ready.
   - Build the runner once, with checks in the order shell, trash, practice folder,
@@ -665,7 +665,7 @@ Both files are left out of coverage, so they make no decisions.
   - Load the page with `loadFile`, using a path built from `import.meta.dirname`, so
     it matches the folder in the rule above.
   - Close the app when its window closes.
-- [ ] **Step 3:** `node_modules/.bin/eslint src/main.js src/preload.cjs` and
+- [x] **Step 3:** `node_modules/.bin/eslint src/main.js src/preload.cjs` and
   `node --check` on both succeed. Do **not** open the app. T14c's Build stage does.
 
 **Done when:** a reader can match every line above, and every line of the spec's
