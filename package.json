@@ -9,7 +9,9 @@
     "postinstall": "chmod +x node_modules/node-pty/prebuilds/darwin-*/spawn-helper",
     "test": "c8 node --test \"test/**/*.test.js\"",
     "lint": "eslint .",
-    "start": "electron ."
+    "start": "electron .",
+    "package": "electron-packager . mainframe-lab-test --out=out --overwrite --no-asar --ignore='^/(?!(src|node_modules)(/|$)|package\\.json$)' --ignore='^/node_modules/node-pty/(prebuilds/win32|third_party|deps)' && cp linux/start-mainframe-lab-test out/mainframe-lab-test-*/",
+    "postpackage": "[ \"$(uname)\" != Darwin ] || (codesign --force --deep --sign - out/mainframe-lab-test-darwin-*/mainframe-lab-test.app && codesign --verify --deep --strict out/mainframe-lab-test-darwin-*/mainframe-lab-test.app)"
   },
   "allowScripts": { "node-pty@1.1.0": true },
   "dependencies": { "node-pty": "1.1.0" },

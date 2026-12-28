@@ -725,8 +725,8 @@ Report "is the blur smooth" and "does the sound play" as **not checked: owner on
 **Files:** change `package.json`, `CLAUDE.md` and
 `docs/specs/phase-1-lab-test-app.md`
 
-- [ ] **Step 1: see it fail.** `npm run package` says the script is missing.
-- [ ] **Step 2: add two scripts:**
+- [x] **Step 1: see it fail.** `npm run package` says the script is missing.
+- [x] **Step 2: add two scripts:**
 
   ```json
   "package": "electron-packager . mainframe-lab-test --out=out --overwrite --no-asar --ignore='^/(?!(src|node_modules)(/|$)|package\\.json$)' --ignore='^/node_modules/node-pty/(prebuilds/win32|third_party|deps)' && cp linux/start-mainframe-lab-test out/mainframe-lab-test-*/",
@@ -738,7 +738,7 @@ Report "is the blur smooth" and "does the sound play" as **not checked: owner on
     second leaves out about 60 MB of Windows files.
   - Building tools are left out by the packager itself.
   - On a Mac, the copied start file sits beside the app and is not put in the zip.
-- [ ] **Step 3: run `rm -rf out && npm run package`** on the owner's Mac. Expect
+- [x] **Step 3: run `rm -rf out && npm run package`** on the owner's Mac. Expect
   success, then check without opening the app:
   - `codesign --verify --deep --strict --verbose=2` on the app says
     `valid on disk` and `satisfies its Designated Requirement`.
@@ -747,7 +747,7 @@ Report "is the blur smooth" and "does the sound play" as **not checked: owner on
   - Both `spawn-helper` files have run permission.
   - Inside its `node_modules`, only `node-pty` and `node-addon-api` hold any files.
     The packager also leaves some empty folders starting with `@`. They are harmless.
-- [ ] **Step 4: update the documents.** Add `npm run package` to "Commands" in
+- [x] **Step 4: update the documents.** Add `npm run package` to "Commands" in
   `CLAUDE.md`. In the spec's "Packaging", change only "(`asar` stays off, its
   default)" to "(`asar` is switched off with `--no-asar`)". The owner approved this.
 

@@ -160,3 +160,4 @@ worktree, paths to the spec and plan, the one goal, the gates and when to ask.
 | `npm test` | Run all tests with coverage. Fails below 100% for lines, branches, functions or statements, and counts files no test loads |
 | `npm run lint` | Run ESLint, which spots mistakes without running the code |
 | `npm start` | Open the app. The owner only |
+| `npm run package` | Build the app for this computer into `out/`, and on a Mac sign it. Does not open it |

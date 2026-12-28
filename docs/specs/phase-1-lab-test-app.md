@@ -300,8 +300,8 @@ Packaging turns the code into an app someone can download and open.
 
 - `@electron/packager` runs from an npm command, so there is no build code of our
   own to test.
-- The app's files are not squeezed into one archive (`asar` stays off, its
-  default), because the shell helper must be a real file. **(builder's call)**
+- The app's files are not squeezed into one archive (`asar` is switched off with
+  `--no-asar`), because the shell helper must be a real file. **(builder's call)**
 - **Trap (Mac):** `node-pty` 1.1.0 ships its `spawn-helper` without permission to
   run. The install step must add it, or no shell will start.
 - **Trap (Linux):** `node-pty` has no ready-made Linux files, so it is compiled
