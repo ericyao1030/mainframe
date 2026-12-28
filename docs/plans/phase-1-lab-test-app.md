@@ -358,7 +358,7 @@ gives a check. `trashItem(path)` gives a promise. `randomText()` gives 8 charact
 - It stops waiting for `trashItem` when `signal` is triggered.
 - **It never deletes the file itself.** The code contains no `rm` or `unlink`.
 
-- [ ] **Step 1: write these tests, one at a time.** The stand-in trash renames the
+- [x] **Step 1: write these tests, one at a time.** The stand-in trash renames the
   file into a second temporary folder. `NAME` is `mainframe-lab-test-7f3a9c21.txt`.
 
   | Test | Must be true |
@@ -370,7 +370,7 @@ gives a check. `trashItem(path)` gives a promise. `randomText()` gives 8 charact
   | names the file when the trash never answers | Abort. Failed, "did not finish in 30 seconds. NAME may still be in your home folder" |
   | fails when the home folder cannot be written to | `homeFolder` does not exist. Failed, starting "could not make NAME: " |
 
-- [ ] **Step 2: see each fail, then write the code** until all pass at 100% coverage.
+- [x] **Step 2: see each fail, then write the code** until all pass at 100% coverage.
 
 **Commit:** `Add the trash check`
 
