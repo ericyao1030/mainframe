@@ -505,7 +505,7 @@ nothing, because it also runs in the page.
 `status` is one of the three check results, or `'waiting'`. The page uses it to choose
 a colour. Labels are exactly those in the spec's "What the owner sees".
 
-- [ ] **Step 1: write these tests, one at a time.**
+- [x] **Step 1: write these tests, one at a time.**
 
   | Test | Must be true |
   |---|---|
@@ -518,7 +518,7 @@ a colour. Labels are exactly those in the spec's "What the owner sees".
   | asks about the test file only if it reached the trash | Before done: `Waiting for the checks`, `canAnswer` false. Trash passed: `Waiting for you`, true. Otherwise: not-checked, `NOT CHECKED`, "the file did not reach the trash", false |
   | explains a start error | `startErrorText('broken')` is "The checks could not run: broken" |
 
-- [ ] **Step 2: see each fail, then write the code** until all pass at 100% coverage.
+- [x] **Step 2: see each fail, then write the code** until all pass at 100% coverage.
 
 **Commit:** `Turn results into the words on the screen`
 
