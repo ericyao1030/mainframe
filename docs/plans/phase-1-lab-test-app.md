@@ -468,7 +468,7 @@ Otherwise say Failed, "did not finish in 30 seconds". Clear every timer.
 gives a promise of `{ appVersion, system, build, sandbox, when }`, all text.
 `readOsRelease()` gives a promise of the text of `/etc/os-release`.
 
-- [ ] **Step 1: write these tests, one at a time.**
+- [x] **Step 1: write these tests, one at a time.**
 
   | Test | Must be true |
   |---|---|
@@ -479,7 +479,7 @@ gives a promise of `{ appVersion, system, build, sandbox, when }`, all text.
   | says if the sandbox is on | `noSandbox` true gives `OFF`, false gives `ON` |
   | writes the date and time | `new Date(2027, 0, 14, 14, 5)` gives `14 Jan 2027, 14:05`, and `new Date(2027, 8, 3, 9, 7)` gives `3 Sep 2027, 09:07` |
 
-- [ ] **Step 2: see each fail, then write the code** until all pass at 100% coverage.
+- [x] **Step 2: see each fail, then write the code** until all pass at 100% coverage.
   Use a fixed list of month names, so the computer's language makes no difference.
 
 **Commit:** `Work out the facts shown at the top`
