@@ -680,7 +680,7 @@ This is the proof that the app never changes a file it did not make. It joins th
 real T2 to T6 parts, with a temporary home folder, settings folder, temporary folder
 and stand-in trash, and the real shell.
 
-- [ ] **Step 1: write these tests.** Compare every name, content, size and changed
+- [x] **Step 1: write these tests.** Compare every name, content, size and changed
   time before and after.
 
   | Test | Must be true |
@@ -690,7 +690,7 @@ and stand-in trash, and the real shell.
   | leaves only its own file when the trash fails | One new thing in home: the named test file |
   | leaves a file with the test file's name alone | Unchanged. The trash check is not-checked. The other three pass |
 
-- [ ] **Step 2: prove the tests can fail.** The parts already exist, so these may pass
+- [x] **Step 2: prove the tests can fail.** The parts already exist, so these may pass
   first time. In a temporary copy of the project, make the trash check overwrite an
   existing file, and see the last test fail. Report the output. Never do this in the
   worktree.
