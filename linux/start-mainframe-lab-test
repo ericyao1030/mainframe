@@ -1,0 +1,26 @@
+#!/bin/sh
+# Some Linux systems stop downloaded apps from making a sandbox, and the app then
+# refuses to open. Turn it off there, and only there. Nothing is changed or installed.
+
+# The variable lets the tests use a stand-in.
+settings_folder=${MAINFRAME_SETTINGS_FOLDER:-/proc/sys}
+
+# A missing setting is not a block.
+is_set_to() {
+  [ -f "$settings_folder/$1" ] && [ "$(cat "$settings_folder/$1")" = "$2" ]
+}
+
+# Forget anything typed after the file's name: the app is given only what is decided here.
+set --
+if is_set_to kernel/apparmor_restrict_unprivileged_userns 1 ||
+  is_set_to kernel/unprivileged_userns_clone 0 ||
+  is_set_to user/max_user_namespaces 0; then
+  set -- --no-sandbox
+fi
+
+"$(dirname -- "$0")/mainframe-lab-test" "$@"
+error=$?
+if [ "$error" -ne 0 ]; then
+  echo "The Mainframe lab test closed with an error (number $error)." >&2
+fi
+exit "$error"

@@ -534,7 +534,7 @@ tests can use a stand-in. It starts `mainframe-lab-test` from its own folder, ad
 prints "The Mainframe lab test closed with an error (number N)." and ends with the
 same number. It never uses `sudo` or changes a setting.
 
-- [ ] **Step 1: write these tests, one at a time.** Each copies the script into a
+- [x] **Step 1: write these tests, one at a time.** Each copies the script into a
   temporary folder beside a stand-in app, which writes down what it was given and
   ends with a chosen number. They run on Mac and Linux.
 
@@ -548,7 +548,7 @@ same number. It never uses `sudo` or changes a setting.
   | says nothing when all is well | The app ends with 0. No output |
   | can be run | The file in the project has run permission |
 
-- [ ] **Step 2: see each fail, then write the script** until all pass.
+- [x] **Step 2: see each fail, then write the script** until all pass.
 
 **Commit:** `Add the Linux start file`
 
