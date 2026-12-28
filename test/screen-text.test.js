@@ -23,6 +23,11 @@ test('labels the button', () => {
   assert.deepEqual(screen.startButton('done'), { text: 'Checks finished', disabled: true });
 });
 
+// The checks can be asked for only once, so there is nothing left to press.
+test('does not say finished when the checks could not run', () => {
+  assert.deepEqual(screen.startButton('stopped'), { text: 'Checks could not run', disabled: true });
+});
+
 const emptyRow = (id, label) => ({ id, label, status: 'waiting', word: '', detail: '' });
 
 test('shows empty rows before results', () => {
@@ -103,6 +108,18 @@ test('asks about the test file only if it reached the trash', () => {
       canAnswer: false,
     });
   }
+});
+
+// Without results nobody knows what happened to the test file.
+test('closes the test file question when the checks could not run', () => {
+  assert.deepEqual(questionRow({ stage: 'stopped', results: [], answers: { 'put-back': 'yes' } }, 'put-back'), {
+    id: 'put-back',
+    label: 'Can you put the test file back?',
+    status: 'not-checked',
+    word: 'NOT CHECKED',
+    detail: 'the checks gave no results',
+    canAnswer: false,
+  });
 });
 
 test('explains a start error', () => {

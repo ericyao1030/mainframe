@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'">
+    <title>Mainframe lab test</title>
+    <link rel="stylesheet" href="window.css">
+    <script type="module" src="window.js"></script>
+  </head>
+  <body>
+    <div class="shapes" aria-hidden="true">
+      <div class="shape shape-top"></div>
+      <div class="shape shape-middle"></div>
+      <div class="shape shape-bottom"></div>
+      <div class="shape shape-left"></div>
+      <div class="shape shape-right"></div>
+    </div>
+
+    <main>
+      <header class="panel">
+        <div class="sheet">
+          <div class="heading">
+            <h1 id="title"></h1>
+            <p id="version"></p>
+          </div>
+          <p id="facts"></p>
+          <div class="begin">
+            <p id="introduction"></p>
+            <button id="start" type="button"></button>
+          </div>
+          <p id="error" role="alert"></p>
+        </div>
+      </header>
+
+      <section class="panel" aria-label="Checks">
+        <ul class="sheet" aria-live="polite">
+          <li id="shell"><span class="label"></span><strong class="word"></strong><span class="detail"></span></li>
+          <li id="trash"><span class="label"></span><strong class="word"></strong><span class="detail"></span></li>
+          <li id="practice-folder"><span class="label"></span><strong class="word"></strong><span class="detail"></span></li>
+          <li id="saved-progress"><span class="label"></span><strong class="word"></strong><span class="detail"></span></li>
+        </ul>
+      </section>
+
+      <section class="panel" aria-label="Questions">
+        <div class="sheet questions">
+          <div id="put-back" role="group" aria-labelledby="put-back-label">
+            <span id="put-back-label" class="label"></span>
+            <span class="answer"><strong class="word"></strong> <span class="detail"></span></span>
+            <span class="choices">
+              <button type="button" data-answer="yes">Yes</button>
+              <button type="button" data-answer="no">No</button>
+            </span>
+          </div>
+          <div id="blur" role="group" aria-labelledby="blur-label">
+            <span id="blur-label" class="label"></span>
+            <span class="answer"><strong class="word"></strong> <span class="detail"></span></span>
+            <span class="choices">
+              <button type="button" data-answer="yes">Yes</button>
+              <button type="button" data-answer="no">No</button>
+            </span>
+          </div>
+          <div id="sound" role="group" aria-labelledby="sound-label">
+            <span id="sound-label" class="label"></span>
+            <span class="answer"><strong class="word"></strong> <span class="detail"></span></span>
+            <span class="choices">
+              <button id="play" type="button">Play</button>
+              <button type="button" data-answer="yes">Yes</button>
+              <button type="button" data-answer="no">No</button>
+            </span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

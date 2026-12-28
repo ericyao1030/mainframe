@@ -12,6 +12,8 @@ const BUTTONS = {
   ready: { text: 'Start checks', disabled: false },
   checking: { text: 'Checking…', disabled: true },
   done: { text: 'Checks finished', disabled: true },
+  // The checks can be asked for only once, so there is nothing left to press.
+  stopped: { text: 'Checks could not run', disabled: true },
 };
 
 export function startButton(stage) {
@@ -57,10 +59,12 @@ function questionRow(id, label, answer) {
 // closes the question and ignores an answer.
 function putBackBlocked(stage, results) {
   const [id, label] = QUESTIONS[0];
+  const notChecked = (why) => ({ ...row(id, label, 'not-checked', WORDS['not-checked'], why), canAnswer: false });
+  // Without results nobody knows what happened to the file, so do not guess.
+  if (stage === 'stopped') return notChecked('the checks gave no results');
   if (stage !== 'done') return { ...row(id, label, 'waiting', 'Waiting for the checks'), canAnswer: false };
   if (results.find((one) => one.id === 'trash')?.status === 'passed') return null;
-  const why = 'the file did not reach the trash';
-  return { ...row(id, label, 'not-checked', WORDS['not-checked'], why), canAnswer: false };
+  return notChecked('the file did not reach the trash');
 }
 
 export function questionRows({ stage, results, answers }) {

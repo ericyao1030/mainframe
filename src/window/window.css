@@ -1,0 +1,190 @@
+/* Placeholder colours and timings, not Mainframe's final look. */
+:root {
+  --page-top: #dfe6fb;
+  --page-bottom: #d3efe9;
+  --shape-lavender: #9d8cf0;
+  --shape-blue: #5aa9f2;
+  --shape-teal: #2fb9b3;
+  --shape-green: #7fd6a0;
+  --shape-ring: #ffffff;
+  --frost: rgb(255 255 255 / 0.28);
+  --frame: rgb(255 255 255 / 0.9);
+  --sheet: rgb(255 255 255 / 0.88);
+  --line: #dbe2ee;
+  --text: #1c2740;
+  --quiet-text: #4a5672;
+  --button: #2b4a8f;
+  --button-text: #ffffff;
+  --button-off: #e3e7ef;
+  --button-off-text: #566077;
+  --focus: #b3470a;
+  --passed: #0b6b45;
+  --failed: #b0182c;
+  --not-checked: #7a4b00;
+
+  --blur: 14px;
+  --drift-across: 13s;
+  --drift-down: 17s;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Everything must fit in 900 x 640. The page is left free to scroll, so a reason
+   longer than we planned for can still be read instead of being cut off. */
+body {
+  min-height: 100vh;
+  color: var(--text);
+  background: linear-gradient(160deg, var(--page-top), var(--page-bottom)) fixed;
+  font: 13px/1.3 system-ui, sans-serif;
+}
+
+/* The shapes that drift behind the panels. The computer's "reduce motion" setting is
+   ignored on purpose: whether this movement is smooth is one of the things tested. */
+.shapes {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+.shape {
+  position: absolute;
+  width: 190px;
+  height: 190px;
+  border: 5px solid var(--shape-ring);
+  border-radius: 50%;
+  animation: drift-across var(--drift-across) ease-in-out infinite alternate;
+}
+
+/* One shape crosses behind each panel, and one runs down each side behind all three. */
+.shape-top { top: -30px; background: var(--shape-lavender); }
+.shape-middle { top: 225px; background: var(--shape-teal); animation-direction: alternate-reverse; }
+.shape-bottom { bottom: -30px; background: var(--shape-blue); }
+.shape-left { left: -70px; background: var(--shape-green); animation-name: drift-down; animation-duration: var(--drift-down); }
+.shape-right { right: -70px; background: var(--shape-lavender); animation-name: drift-down; animation-duration: var(--drift-down); animation-direction: alternate-reverse; }
+
+@keyframes drift-across {
+  from { transform: translateX(-60px); }
+  to { transform: translateX(calc(100vw - 130px)); }
+}
+
+@keyframes drift-down {
+  from { transform: translateY(-60px); }
+  to { transform: translateY(calc(100vh - 130px)); }
+}
+
+main {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 100vh;
+  padding: 10px 20px;
+}
+
+/* The frosted edge stays clear round the sheet, so the blur can be judged. */
+.panel {
+  padding: 11px 38px;
+  border: 1px solid var(--frame);
+  border-radius: 18px;
+  background: var(--frost);
+  backdrop-filter: blur(var(--blur));
+}
+
+.panel:nth-child(2) {
+  display: flex;
+  flex-grow: 1;
+}
+
+/* Nearly solid, so the words stay sharp and easy to read. */
+.sheet {
+  width: 100%;
+  padding: 7px 14px;
+  border-radius: 10px;
+  background: var(--sheet);
+  list-style: none;
+}
+
+/* Lets a long file name or path wrap instead of running off the edge. */
+p, span { overflow-wrap: anywhere; }
+
+.heading {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+
+h1 {
+  font-size: 17px;
+  letter-spacing: 0.12em;
+}
+
+#facts { color: var(--quiet-text); }
+
+.begin {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+#error {
+  color: var(--failed);
+  font-weight: 600;
+}
+
+section .sheet {
+  display: flex;
+  flex-direction: column;
+}
+
+.sheet li,
+.questions > div {
+  display: grid;
+  grid-template-columns: 155px 110px 1fr;
+  flex-grow: 1;
+  align-items: center;
+  gap: 12px;
+  padding: 3px 0;
+}
+
+li + li,
+.questions > div + div { border-top: 1px solid var(--line); }
+
+.questions > div { grid-template-columns: 210px 1fr auto; }
+
+.label { font-weight: 600; }
+
+[data-status="passed"] .word { color: var(--passed); }
+[data-status="failed"] .word { color: var(--failed); }
+[data-status="not-checked"] .word { color: var(--not-checked); }
+[data-status="waiting"] .word { color: var(--quiet-text); font-weight: 400; }
+
+.choices {
+  display: flex;
+  gap: 8px;
+}
+
+button {
+  flex-shrink: 0;
+  padding: 4px 16px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: var(--button-text);
+  background: var(--button);
+  font: inherit;
+  font-weight: 600;
+}
+
+button:disabled {
+  color: var(--button-off-text);
+  background: var(--button-off);
+}
+
+button:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}

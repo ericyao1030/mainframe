@@ -609,7 +609,7 @@ Written for the owner standing at a lab computer. No code, so no test.
 `screen-text.js` for words and puts them on the page. If a choice turns up, move it to
 `screen-text.js` with a failing test first. The browser gate below checks this task.
 
-- [ ] **Step 1: write the page.**
+- [x] **Step 1: write the page.**
   - Everything fits in 900 × 640 without scrolling, with long details included.
   - A `Content-Security-Policy` line in the page (a list of what it may load):
     `default-src 'none'; script-src 'self'; style-src 'self'`. So no code or styles
@@ -617,17 +617,17 @@ Written for the owner standing at a lab computer. No code, so no test.
   - Load `window.js` as a module. Put words on the page with `textContent`, never
     `innerHTML`, because details can contain any text.
   - There is nowhere to type.
-- [ ] **Step 2: write the look.** Soft coloured shapes drift slowly, for ever, behind
+- [x] **Step 2: write the look.** Soft coloured shapes drift slowly, for ever, behind
   three panels with `backdrop-filter: blur(...)`. One panel is behind the results.
   Text sits on a nearly solid panel. Keep colours and timings together as named values
   at the top of `window.css`. Ignore the "reduce motion" setting, with a comment
   saying why.
-- [ ] **Step 3: write the buttons.** Start, Yes and No for each question, and Play. If
+- [x] **Step 3: write the buttons.** Start, Yes and No for each question, and Play. If
   `getFacts` or `startChecks` fails, show `startErrorText(error.message)`.
-- [ ] **Step 4: write the tone.** Only when Play is pressed: one second, 440 Hz, volume
+- [x] **Step 4: write the tone.** Only when Play is pressed: one second, 440 Hz, volume
   0.1, fading in and out to avoid clicks, made with `AudioContext`. Keep the numbers
   together at the top.
-- [ ] **Step 5:** `node_modules/.bin/eslint src/window` succeeds.
+- [x] **Step 5:** `node_modules/.bin/eslint src/window` succeeds.
 
 **Commit:** `Add the lab test page`
 
