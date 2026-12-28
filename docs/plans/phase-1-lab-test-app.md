@@ -785,7 +785,7 @@ with 1, with a reason, if the command closes first, cannot start, or takes more 
 60 seconds. Stop the group then too. The limit can be changed with the environment
 value `WINDOW_LIMIT_MS`, so it can be tried quickly.
 
-- [ ] **Step 1: see each case, using stand-in shell scripts in a temporary folder.**
+- [x] **Step 1: see each case, using stand-in shell scripts in a temporary folder.**
   Never use the real app.
 
   | Stand-in | Must happen |
