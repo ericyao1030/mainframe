@@ -481,11 +481,11 @@ the words, or `''` for `harmless`. Only 2b uses it.
 
 No code, so no test. The check is a search.
 
-- [ ] **Step 1:** make the changes in the spec's "Changes to other documents", word for
+- [x] **Step 1:** make the changes in the spec's "Changes to other documents", word for
   word, without the `>` marks. `docs/architecture.md` has three: the heading, a table row
   and a bullet. `docs/roadmap.md` has two: the "If the spec turns out too big"
   paragraph and the words "into its three groups".
-- [ ] **Step 2: check.**
+- [x] **Step 2: check.**
 
   ```bash
   grep -n "three groups\|too big" docs/architecture.md docs/roadmap.md   # finds nothing
