@@ -245,7 +245,7 @@ whose files we cannot list.
 | `unlink`, `shred` | Always | `deletes` |
 | `truncate` | Always | `overwrites` |
 | `dd` | Any word starts with `of=` | `overwrites` |
-| `tee` | It has a file name and no `-a` or `--append` | `overwrites` |
+| `tee` | It has a file name with no `-a` or `--append` before it | `overwrites` |
 | `ln` | It has `-f` or `--force` | `overwrites` |
 | `find` | It has `-delete` | `deletes` |
 | `find` | It has `-fprint`, `-fprint0`, `-fprintf` or `-fls` | `overwrites` |
@@ -256,6 +256,10 @@ whose files we cannot list.
 - The options also count inside a group, such as `ln -sf`, and with something
   attached, such as `sort -okeep.txt` or `sed -i.bak`. Letters after an option that
   takes a value are that value, so the `i` in `sed -es/i/x/` does not count.
+- **For `uniq` and `tee`, every word after the first file name is another file name
+  (owner, while planning).** A Mac stops reading their options there. `uniq a.txt -c`
+  replaced a file named `-c`, and `tee keep.txt -a` replaced `keep.txt`. So both are
+  refused. **Rejected:** asking, because a hasty "yes" could still lose a file.
 - **If one of these is not refused**, such as `tee -a` or `ln -s`, it is
   `cannot-tell`. `find`, `sort` and `uniq` go on to the harmless rules.
 - **Names are compared by their last part, ignoring capitals.** `/bin/rm` is `rm`.
@@ -318,7 +322,8 @@ are the **builder's call**: each only reads, or makes something new.
   `uniq` in the table, except `echo`, where it is plain text. No other long option
   is listed, so `ls --color` asks. **(builder's call)**
 - An option counts wherever it stands, even after a name. Linux reads
-  `sort a.txt -o b.txt` as an overwrite.
+  `sort a.txt -o b.txt` as an overwrite. `uniq` and `tee` are the exceptions, as
+  explained above.
 - A value that starts with `-` or holds a pattern is `cannot-tell`.
 - **`man` and `less` ask (owner).** Both can run commands or save files from
   inside. 2b may test switching that off. **Rejected:** calling them harmless now,
@@ -349,7 +354,11 @@ Someone can teach the shell a new meaning for `ls` during a session, for example
 saying yes to a script. So the check is also told which names have changed.
 
 - If any word outside quotes is on that list, the line is at least `cannot-tell`.
-  Any word counts, because `zsh` can replace words in the middle of a line.
+  Any word counts, because `zsh` can replace words in the middle of a line. That
+  includes the file name after `>>`.
+- The first word of every command counts even inside quotes **(owner, while
+  planning)**. If `ls` has a new meaning, `"ls"` and `\ls` still run it. Later words
+  in quotes do not count, so `echo "ls"` stays harmless.
 - If the list is `'all'`, every line that is not empty is at least `cannot-tell`.
 - Destroying commands are still refused.
 
@@ -382,13 +391,17 @@ These are fixed here so the parts can be built at the same time.
 - `changedNames` is a list of names, or `'all'`. It is required, so nobody can
   forget it.
 
-**`readLine(line)`** gives back `{ problem, commands, overwrites, symbols }`.
+**`readLine(line)`** gives back
+`{ problem, commands, overwrites, symbols, appends }`.
 - `problem` is `null`, or `{ reason, piece }` for an unfinished line. Then the
-  other three do not matter.
+  other four do not matter.
 - `commands` is a list of `{ words, at }`. Each word is
   `{ text, quoted, pattern, at }`. `text` has its quotes removed. `quoted` is true
   if any part was quoted. `pattern` is `'none'`, `'start'` or `'later'`.
 - `overwrites` and `symbols` are lists of `{ piece, at }`.
+- `appends` is a list of the words after each `>>`, in the same shape as a command's
+  words **(owner, while planning)**. The whole check compares them with
+  `changedNames`.
 - `at` is the position in the line, used to find the part furthest left. Text read
   again from inside quotes uses the position of its quote.
 
@@ -496,6 +509,8 @@ while this was written, and each deleted or overwrote a file in at least one.
 | `sort b.txt -okeep.txt` | `destroys` |
 | `sort --outpu=keep.txt b.txt` * | `destroys` |
 | `uniq b.txt keep.txt` * | `destroys` |
+| `uniq b.txt -c` * | `destroys` |
+| `tee keep.txt -a` * | `destroys` |
 | `ln -sf b.txt keep.txt` * | `destroys` |
 | `truncate -s 0 keep.txt` * | `destroys` |
 | `sed -n -i.bak p keep.txt` * | `destroys` |
