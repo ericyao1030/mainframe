@@ -243,6 +243,7 @@ for (const [line, command] of [
   [`echo "x $(cat "q r") y" "it's $(ls "x $(ls b.txt 's') y"; cat ; rm k) y"`, 'rm k'],
   ['echo "`cat "a.txt"; rm keep.txt`"', 'rm keep.txt'],
   ['echo "$(case x in x) echo "q"; rm a;; esac)"', 'rm a'],
+  ['echo "$(echo ${x%)} "a b"; rm keep.txt)"', 'rm keep.txt'],
   ['echo "a \\` b `cat "a"; rm k`"', 'rm k'],
 ]) {
   test(`reads on past the quote in ${line}`, () => {
@@ -258,6 +259,12 @@ test('stops where $( or ` is closed inside the quotes', () => {
 
 test('still reads after an escaped ` inside double quotes', () => {
   assert.ok(finds('echo "`echo \\`rm a\\``"', 'rm a`'));
+});
+
+test('finds the command after zsh\'s always {', () => {
+  for (const line of ['{ ls; } always { rm keep.txt; }', '{ ls } always { rm keep.txt; }']) {
+    assert.ok(finds(line, 'rm keep.txt'), JSON.stringify(textsOf(line)));
+  }
 });
 
 test('keeps what is found inside quotes once', () => {

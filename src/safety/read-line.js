@@ -53,8 +53,8 @@ function scan(line) {
   endWord(reading);
   reading.problem = findProblem(reading);
   dropRedirect(reading);
-  // The ) of a case pattern closes nothing, so it cannot show where a $( ends.
-  if (/\bcase\b/.test(line)) reading.closesParen = false;
+  // A ) in a case pattern or in ${...} closes nothing, so it cannot show where a $( ends.
+  if (/\bcase\b|\$\{/.test(line)) reading.closesParen = false;
   return reading;
 }
 
@@ -293,6 +293,9 @@ function endWord(reading) {
     reading.commands.push(reading.command);
   }
   reading.command.words.push(word);
+  // In zsh, a command can start again after } always.
+  const { words } = reading.command;
+  if (!word.quoted && word.text === 'always' && words.at(-2)?.text === '}') reading.command = null;
 }
 
 // Only an unquoted word where a command could start opens or closes a block.
