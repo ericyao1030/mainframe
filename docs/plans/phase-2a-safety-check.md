@@ -712,12 +712,12 @@ items stay "not checked" until the owner has done them. Never report them as pas
 
 | # | Done when | How | Who | State |
 |---|---|---|---|---|
-| 1 | The tricky and harmless lists pass on the Mac, with 100% coverage | `npm test` | Claude | not checked |
-| 2 | They pass on Linux too | `check` stage | Claude, after the pause | not checked |
-| 3 | The real-shell test passes on both | `npm test` and the `check` stage | Claude, after the pause | not checked |
-| 4 | Phase 1's app is unchanged and GitHub builds all three downloads, which also try to open | Gate step 2 and the `build` stage | Claude, after the pause | not checked |
-| 5 | The two document changes are made | T4's searches | Claude | not checked |
-| 6 | The branch is pushed, so GitHub tests Linux | The pause | **Owner only** | not checked |
+| 1 | The tricky and harmless lists pass on the Mac, with 100% coverage | `npm test` | Claude | passed: 707 tests, 100% coverage, lint clean |
+| 2 | They pass on Linux too | `check` stage | Claude, after the pause | passed: GitHub run 52848441419, after a speed fix for the Intel Mac |
+| 3 | The real-shell test passes on both | `npm test` and the `check` stage | Claude, after the pause | passed: all 94 harmless lines ran on both |
+| 4 | Phase 1's app is unchanged and GitHub builds all three downloads, which also try to open | Gate step 2 and the `build` stage | Claude, after the pause | passed: no difference from `main`; all three downloads built |
+| 5 | The two document changes are made | T4's searches | Claude | passed |
+| 6 | The branch is pushed, so GitHub tests Linux | The pause | **Owner only** | done: the owner asked Claude to push, 30 December 2026 |
 | 7 | The owner has read `test/safety/tricky-lines.js` and agrees with every answer | Reading it | **Owner only** | not checked |
 | 8 | The owner can explain what the new parts do | In their own words | **Owner only** | not checked |
 
