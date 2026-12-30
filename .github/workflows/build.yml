@@ -20,7 +20,9 @@ jobs:
       # See the result on both systems, even when one fails.
       fail-fast: false
       matrix:
-        os: [ubuntu-22.04, macos-26]
+        # An Intel Mac, because GitHub often has no Apple-chip Mac free. The build
+        # stage still tries the Apple-chip download on an Apple-chip Mac.
+        os: [ubuntu-22.04, macos-26-intel]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     steps:

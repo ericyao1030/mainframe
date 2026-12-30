@@ -815,7 +815,7 @@ Action versions checked on 28 December 2026: `actions/checkout@v7`,
   the top: `permissions: contents: read`. Every job has `timeout-minutes: 20`, and
   every checkout has `persist-credentials: false`. Use Node `24`.
 
-  **`check`**, on `ubuntu-22.04` and `macos-26`, with `fail-fast: false`:
+  **`check`**, on `ubuntu-22.04` and `macos-26-intel`, with `fail-fast: false`:
   `npm ci`, `npm run lint`, `npm test`. On Linux, `npm ci` compiles `node-pty` using
   the Python and C++ compiler already on that computer.
 

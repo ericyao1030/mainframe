@@ -349,9 +349,17 @@ One workflow (a list of steps GitHub runs) starts on every push.
 
 | Stage | Runs on | Does | Needs |
 |---|---|---|---|
-| Check | `ubuntu-22.04`, `macos-26` | Install, lint, tests with coverage | Nothing |
+| Check | `ubuntu-22.04`, `macos-26-intel` | Install, lint, tests with coverage | Nothing |
 | Build | `ubuntu-22.04`, `macos-26`, `macos-26-intel` | Package, try the packed app, keep the download | Check, on both |
 | Release | `ubuntu-22.04` | Publish the three downloads | Build, all three, and a `lab-test-*` tag |
+
+**The Mac check runs on an Intel Mac**, changed with the owner's approval on
+29 December 2026. GitHub was short of Apple-chip Macs: four tries at the check each
+gave up after 15 minutes without starting, which also blocked every build. The
+Apple-chip download is still built and tried on an Apple-chip Mac before release, but
+the tests no longer run on one at GitHub. They run on the owner's Apple-chip Mac.
+- **Rejected:** `macos-15`. GitHub says its Apple-chip Macs have the same shortage.
+- **Rejected:** only trying again. Every try blocked the other two downloads too.
 
 **Trying the packed app** on GitHub's throwaway computers:
 1. Use the packed Electron and packed `node-pty` to run the shell check, and
