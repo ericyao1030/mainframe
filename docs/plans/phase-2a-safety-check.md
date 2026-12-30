@@ -450,7 +450,7 @@ test was seen to fail first and now passes.
 **Gives later tasks:** `messageFor({ answer, reason, piece, command })`, which returns
 the words, or `''` for `harmless`. Only 2b uses it.
 
-- [ ] **Step 1: write the failing test.** One case for each of the 13 rows of the spec's
+- [x] **Step 1: write the failing test.** One case for each of the 13 rows of the spec's
   message table, copied exactly. In the table `\|` stands for `|`. For example:
 
   ```js
@@ -469,9 +469,9 @@ the words, or `''` for `harmless`. Only 2b uses it.
 
   Also use a second piece in `deletes`, `unknown-option` and `open-block`, to show that
   the example is not fixed text.
-- [ ] **Step 2:** run it. Expect it to fail because `messages.js` is missing.
-- [ ] **Step 3:** write `src/safety/messages.js`, with all the words together at the top.
-- [ ] **Step 4:** run the test, coverage and lint commands. Expect all to pass at 100%.
+- [x] **Step 2:** run it. Expect it to fail because `messages.js` is missing.
+- [x] **Step 3:** write `src/safety/messages.js`, with all the words together at the top.
+- [x] **Step 4:** run the test, coverage and lint commands. Expect all to pass at 100%.
 
 **Done when** all 13 messages match the spec letter for letter.
 
