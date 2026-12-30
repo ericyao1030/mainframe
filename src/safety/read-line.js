@@ -43,19 +43,30 @@ export function readLine(line) {
 
 // Reads one text. What it holds in $(...) or `...` inside double quotes is only listed, not read.
 function scan(line) {
-  const reading = {
-    line, i: 0, word: null, command: null, redirect: null,
-    commands: [], overwrites: [], symbols: [], appends: [], substitutions: [],
-    openQuote: null, openBlocks: [], textBlock: null, waiting: null,
-    closesParen: false, closesBacktick: false,
-  };
+  const reading = startReading(line);
   while (reading.i < line.length) readNext(reading);
   endWord(reading);
   reading.problem = findProblem(reading);
   dropRedirect(reading);
-  // A ) in a case pattern or in ${...} closes nothing, so it cannot show where a $( ends.
-  if (/\bcase\b|\$\{/.test(line)) reading.closesParen = false;
   return reading;
+}
+
+// Reads up to the first operator. After one the reader starts afresh, so nothing before it changes
+// how the rest is read.
+function scanPart(text) {
+  const reading = startReading(text);
+  while (reading.i < text.length && !reading.operator) readNext(reading);
+  endWord(reading);
+  dropRedirect(reading);
+  return reading;
+}
+
+function startReading(line) {
+  return {
+    line, i: 0, word: null, command: null, redirect: null,
+    commands: [], overwrites: [], symbols: [], appends: [], substitutions: [],
+    openQuote: null, openBlocks: [], textBlock: null, waiting: null, operator: null,
+  };
 }
 
 function unfinished(reason, piece, found = { commands: [], overwrites: [], symbols: [], appends: [] }) {
@@ -128,11 +139,10 @@ function readOperator(reading) {
   dropRedirect(reading);
   if (!JOINERS.includes(piece) || !reading.command) reading.symbols.push({ piece, at: i });
   if (piece.endsWith('(')) reading.openBlocks.push({ closer: ')', piece: '(', at: i });
-  // A ) or ` with no opener here ends a $( or ` that began before this text.
-  if (piece === ')' && !closeBlock(reading, piece)) reading.closesParen = true;
-  if (piece === '`') reading.closesBacktick = true;
+  if (piece === ')') closeBlock(reading, piece);
   reading.waiting = NEEDS_A_COMMAND.includes(piece) ? { piece, at: i } : null;
   reading.command = null;
+  reading.operator = piece;
   reading.i += piece.length;
   return true;
 }
@@ -211,7 +221,7 @@ function listSubstitutions(reading, open, close) {
       at: open,
       start: open + 1 + found.index + token.length,
       end: close,
-      closer: isBacktick ? 'closesBacktick' : 'closesParen',
+      closer: isBacktick ? '`' : ')',
       // Every second ` in the quotes is a closer, so only the others can need more of the line.
       // An escaped one is plain text here: it is read after, but not counted.
       mayReadOn: !isBacktick || (token === '`' && (backticks++) % 2 === 0),
@@ -221,29 +231,67 @@ function listSubstitutions(reading, open, close) {
 
 // Reads what follows each $( or ` as a line: up to the end of the quotes, and on to the end of
 // the whole line if it was not closed there, because that quote may belong inside it.
-// Each stretch is visited once and each text read once, or a crafted line would freeze the check.
+// Each part between operators is read once, however many stretches hold it, or a crafted line
+// would freeze the check.
 function addFromInsideQuotes(found, line, substitutions) {
-  const byStretch = new Map();
-  const byText = new Map();
+  const wholeParts = new Map();
+  const cutParts = new Map();
+  const closings = new Map();
+  const followed = new Set();
   const kept = new Set();
 
   const follow = ({ start, end, closer, mayReadOn }, offset, at) => {
-    const inner = visit(offset + start, offset + end, at);
-    if (mayReadOn && !inner[closer]) visit(offset + start, line.length, at);
+    const closed = visit(offset + start, offset + end, closer, at);
+    if (mayReadOn && !closed) visit(offset + start, line.length, closer, at);
   };
 
-  const visit = (from, to, at) => {
-    const stretch = `${from}-${to}`;
-    if (byStretch.has(stretch)) return byStretch.get(stretch);
-    const text = line.slice(from, to);
-    if (!byText.has(text)) {
-      byText.set(text, scan(text));
-      keep(byText.get(text), at);
+  // Everything in a stretch is kept before its substitutions are followed, because the order
+  // notes are found in is the order they are listed in.
+  const visit = (from, to, closer, at) => {
+    const closing = keepStretch(from, to, at);
+    followStretch(from, to, at);
+    return isClosed(line.slice(from, to), closer, closing);
+  };
+
+  const keepStretch = (from, to, at) => {
+    const unread = [];
+    let next = from;
+    while (next < to && !closings.has(`${next}-${to}`)) {
+      const part = partAt(next, to);
+      keep(part.reading, at);
+      unread.push({ start: next, operator: part.reading.operator });
+      next = part.end;
     }
-    const reading = byText.get(text);
-    byStretch.set(stretch, reading);
-    for (const substitution of reading.substitutions) follow(substitution, from, at);
-    return reading;
+    let closing = closings.get(`${next}-${to}`) ?? { parens: 0, backtick: false };
+    for (const { start, operator } of unread.reverse()) {
+      closing = addOperator(closing, operator);
+      closings.set(`${start}-${to}`, closing);
+    }
+    return closing;
+  };
+
+  const followStretch = (from, to, at) => {
+    let next = from;
+    while (next < to && !followed.has(`${next}-${to}`)) {
+      followed.add(`${next}-${to}`);
+      const { reading, end } = partAt(next, to);
+      for (const substitution of reading.substitutions) follow(substitution, next, at);
+      next = end;
+    }
+  };
+
+  // A part that ends before its stretch does is the same in every stretch that holds all of it.
+  // One that is cut short, or could go on, is remembered for its own stretch only.
+  const partAt = (from, to) => {
+    const whole = wholeParts.get(from);
+    if (whole?.end <= to) return whole;
+    const stretch = `${from}-${to}`;
+    if (cutParts.has(stretch)) return cutParts.get(stretch);
+    const reading = scanPart(line.slice(from, to));
+    const part = { reading, end: Math.min(from + reading.i, to) };
+    if (part.end < to) wholeParts.set(from, part);
+    else cutParts.set(stretch, part);
+    return part;
   };
 
   // Everything found inside quotes takes the position of the quote, and is kept once.
@@ -263,6 +311,20 @@ function addFromInsideQuotes(found, line, substitutions) {
   for (const substitution of substitutions) follow(substitution, 0, substitution.at);
   // Back into the order of the line.
   for (const list of Object.values(found)) list.sort((a, b) => a.at - b.at);
+}
+
+// A ) or ` with no opener in a stretch ends the $( or ` that began before it. This counts them
+// from the end of the stretch back to its start.
+function addOperator({ parens, backtick }, operator) {
+  if (operator === ')') return { parens: parens + 1, backtick };
+  if (operator?.endsWith('(')) return { parens: Math.max(0, parens - 1), backtick };
+  return { parens, backtick: backtick || operator === '`' };
+}
+
+// A ) in a case pattern or in ${...} closes nothing, so it cannot show where a $( ends.
+function isClosed(text, closer, { parens, backtick }) {
+  if (closer === '`') return backtick;
+  return parens > 0 && !/\bcase\b|\$\{/.test(text);
 }
 
 function readEscaped(reading) {
@@ -309,7 +371,6 @@ function countBlock(reading, { text, quoted, at }) {
 function closeBlock({ openBlocks }, closer) {
   const nearest = openBlocks.findLastIndex((block) => block.closer === closer);
   if (nearest !== -1) openBlocks.splice(nearest, 1);
-  return nearest !== -1;
 }
 
 function readBeforeCommand(reading, word) {
