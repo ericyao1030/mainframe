@@ -236,7 +236,7 @@ piece is the whole redirect, such as `2>`, `&>` or `2>&1`. `>&` is `cannot-tell`
 before digits or `-`. Before anything else it overwrites. `>(` and `<(` are symbols
 that start a command, not redirects.
 
-- [ ] **Step 1: words and quotes.** Write these, see them fail, then make each pass:
+- [x] **Step 1: words and quotes.** Write these, see them fail, then make each pass:
 
   ```js
   const word = (text, at, more = {}) => ({ text, quoted: false, pattern: 'none', at, ...more });
@@ -257,7 +257,7 @@ that start a command, not redirects.
   Also test: `''` and `'   '` give no commands. `'$ * ; >'` in single quotes notes
   nothing. In double quotes `$`, `` ` ``, `!` and `\` are each noted and `*` is not.
 
-- [ ] **Step 2: allowed characters.** Test names and what they check:
+- [x] **Step 2: allowed characters.** Test names and what they check:
   - `allows letters in any language`: `echo é`, `echo e\u0301` and `echo 日本` note
     nothing. Allow `\p{L}`, `\p{M}` and `\p{Nd}` with the `u` flag.
   - `notes every other character`: each of ``$ ` ! & # ^ ( ) { } [ ]``, a
@@ -268,11 +268,11 @@ that start a command, not redirects.
   - `marks patterns`: `*` and `""*` are `'start'`, `notes*` and `./?` are `'later'`,
     `"*"` and `\*` are `'none'`.
 
-- [ ] **Step 3: several commands.** `ls | wc -l`, `a || b`, `a && b`, `a; b` and `a;`
+- [x] **Step 3: several commands.** `ls | wc -l`, `a || b`, `a && b`, `a; b` and `a;`
   note nothing. A side with no command, as in `; ls`, `ls ; ; ls` and `ls | ; ls`, notes
   the operator. `|&`, `&` and `;;` are noted and still start a command.
 
-- [ ] **Step 4: redirects.** Test every row of the spec's "Redirects" table: which list
+- [x] **Step 4: redirects.** Test every row of the spec's "Redirects" table: which list
   it lands in, its piece and its position. Add these:
 
   ```js
@@ -291,13 +291,13 @@ that start a command, not redirects.
   is a symbol, `echo hi >&keep.txt` overwrites, `echo hi >> *.txt` and `ls >> ; ls` note
   `>>`.
 
-- [ ] **Step 5: complicated lines.** Use `textsOf` to test that a command is found in
+- [x] **Step 5: complicated lines.** Use `textsOf` to test that a command is found in
   every place the spec lists under "Complicated lines". At least: `X=1 rm a`,
   `{ rm a; }`, `for f in *; do rm "$f"; done`, `echo $(rm a)`, `` echo `rm a` ``,
   `cat <(rm a)`, `! rm a`, `ls & rm a`. Each also has a symbol. `echo do rm` has one
   command and no symbol, and in `find . -exec rm {} +` the `{}` stays a word.
 
-- [ ] **Step 6: commands inside double quotes.** After every `$(` or backtick, read the
+- [x] **Step 6: commands inside double quotes.** After every `$(` or backtick, read the
   rest up to the closing quote again as its own line. Add what is found to the four
   lists, all at the position of the quote. If that text is unfinished, add nothing:
   the `$` or backtick is already noted.
@@ -311,7 +311,7 @@ that start a command, not redirects.
 
   Also: `echo "$(ls) it's $(rm a)"` still finds `rm a`.
 
-- [ ] **Step 7: unfinished lines.** Test each row of the spec's table with
+- [x] **Step 7: unfinished lines.** Test each row of the spec's table with
   `readLine(line).problem`:
 
   | Line | Problem |
@@ -331,7 +331,7 @@ that start a command, not redirects.
   nearest earlier opener of its kind and report the first one left over. Find control
   characters with `/\p{Cc}/u`, because ESLint refuses them written as codes.
 
-- [ ] **Step 8:** run the test, coverage and lint commands. Expect all to pass at 100%.
+- [x] **Step 8:** run the test, coverage and lint commands. Expect all to pass at 100%.
 
 **Done when** every test above was seen to fail first and now passes.
 
