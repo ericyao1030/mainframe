@@ -167,8 +167,13 @@ If that tool is missing, the check fails, which is what we want to learn.
 | Settings folder `mainframe-lab-test`, made by Electron on opening | The system's usual place for app settings | Stays. The owner deletes it |
 | Saved progress file | That settings folder | Removed by the app |
 | Shell folder | The system's temporary folder | Removed by the app |
+| Small Mac files named `com.electron.mainframe-lab-test` | `~/Library/Preferences`, and the Mac's recent documents lists | Stay. The owner deletes any that are there |
+| Linux font and graphics caches | `~/.cache/fontconfig` and `~/.cache/mesa_shader_cache` | Stay. Other programs share them, so leave them alone |
 
-It touches nothing else. The settings folder has its own name so it never mixes
+Our own code touches nothing else. The last two rows are not made by our code. They
+appeared when GitHub's computers first opened the app, and the owner approved listing
+them on 29 December 2026. A system may also note in its own records that an app was
+opened, as it can for any app. The settings folder has its own name so it never mixes
 with the real Mainframe's.
 
 ### Limits on the window
@@ -419,7 +424,8 @@ our own mistakes before the lab visit. It does not count as a lab result.
 6. Take a photo of the whole screen.
 7. Clean up: delete the test file, the download, the unpacked app and the
    `mainframe-lab-test` settings folder. It is in `~/Library/Application Support`
-   on Mac and `~/.config` on Linux.
+   on Mac and `~/.config` on Linux. On a Mac, also delete the small files named
+   `com.electron.mainframe-lab-test`, if they are there.
 
 The owner keeps the photos. They need not go in the public repository.
 

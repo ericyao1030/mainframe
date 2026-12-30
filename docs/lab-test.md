@@ -139,8 +139,17 @@ Delete all of these:
   - Mac: `~/Library/Application Support/mainframe-lab-test` (in Finder, choose
     Go > Go to Folder and type `~/Library/Application Support`)
   - Linux: `~/.config/mainframe-lab-test`
+- [ ] **Mac only:** two small files the Mac may make when the app opens. Either
+      one may be missing, which is fine. In Finder, choose Go > Go to Folder and
+      type the folder's name. Delete only the file named here:
+  - `com.electron.mainframe-lab-test.plist` in `~/Library/Preferences`
+  - `com.electron.mainframe-lab-test.sfl4` (the ending may differ) in
+    `~/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments`
 
 `~` means your home folder.
+
+On Linux, opening the app may also add to `~/.cache/fontconfig` and
+`~/.cache/mesa_shader_cache`. Other programs share those folders, so leave them.
 
 If the app says a check "did not finish in 30 seconds" and something "may
 still be in your home folder", look in your home folder:
