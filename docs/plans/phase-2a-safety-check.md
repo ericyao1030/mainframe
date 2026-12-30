@@ -512,12 +512,12 @@ No code, so no test. The check is a search.
 - From `test/safety/tricky-lines.js`: `trickyLines`, a list of `[line, answer]`, and
   `harmlessLines`, a list of lines.
 
-- [ ] **Step 1: write the lists.** Copy every row of the spec's tricky list, in order,
+- [x] **Step 1: write the lists.** Copy every row of the spec's tricky list, in order,
   and every line of its harmless list. In the table `\|` stands for `|`. The last tricky
   line holds a real line break, and the last harmless line is `''`. Say in a comment at
   the top, in plain words, what the four answers mean, because the owner reads this file.
 
-- [ ] **Step 2: write the failing test**, then `checkLine`:
+- [x] **Step 2: write the failing test**, then `checkLine`:
 
   ```js
   const check = (line, changedNames = []) => checkLine(line, { changedNames });
@@ -538,7 +538,7 @@ No code, so no test. The check is a search.
   `readAgain` is `checkLine` itself with the same `changedNames`. For an overwrite,
   symbol or problem, `command` is `''`.
 
-- [ ] **Step 3: which part is reported.**
+- [x] **Step 3: which part is reported.**
 
   | Line | `reason`, `piece` |
   |---|---|
@@ -551,7 +551,7 @@ No code, so no test. The check is a search.
   | `bash -c "for f in *; do"` | `symbol`, `for` |
   | `rm a \|` | `ends-early`, `\|` |
 
-- [ ] **Step 4: changed names.**
+- [x] **Step 4: changed names.**
 
   | Line | `changedNames` | Result |
   |---|---|---|
@@ -569,11 +569,11 @@ No code, so no test. The check is a search.
 
   Also test that no tricky line changes its answer when `changedNames` is `'all'`.
 
-- [ ] **Step 5: `changedNames` cannot be forgotten.** `checkLine('ls')`,
+- [x] **Step 5: `changedNames` cannot be forgotten.** `checkLine('ls')`,
   `checkLine('ls', {})` and `checkLine('ls', { changedNames: 'ls' })` each throw an
   error. The last two name `changedNames` in the error.
 
-- [ ] **Step 6:** run the test, coverage and lint commands. Expect all to pass at 100%.
+- [x] **Step 6:** run the test, coverage and lint commands. Expect all to pass at 100%.
 
 **Done when** every line in both lists has the spec's answer. If one cannot, stop and ask
 the owner. A mistake in T1's or T2's files is fixed there, starting with a failing test
