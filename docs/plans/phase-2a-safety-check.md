@@ -354,7 +354,7 @@ step 1, copied into this test file.
   `{ options, valueOptions, ... }`. Both are lists of texts with their dash, such as
   `['-n', '-b']`. T6 reads these two. The other fields are up to this task.
 
-- [ ] **Step 1: the destroying table.** One test per row, each checking the whole
+- [x] **Step 1: the destroying table.** One test per row, each checking the whole
   result. For example:
 
   ```js
@@ -387,7 +387,7 @@ step 1, copied into this test file.
 
   Letters that take a value are `-e` and `-f` for `sed`, and `-k` and `-t` for `sort`.
 
-- [ ] **Step 2: commands behind other commands.** For every name in the spec's list and
+- [x] **Step 2: commands behind other commands.** For every name in the spec's list and
   the four `find` options, `<name> rm a` is `destroys` with `rm` as piece and command.
   `sudo ls` is `cannot-tell`, `unknown-command`, piece `sudo`. Add:
 
@@ -403,7 +403,7 @@ step 1, copied into this test file.
   double the work. Node cannot interrupt such a test, so if it hangs, that is the
   failure.
 
-- [ ] **Step 3: text handed to a shell.** With a stand-in `readAgain`:
+- [x] **Step 3: text handed to a shell.** With a stand-in `readAgain`:
   - `bash -c "rm a"` hands over `-c` and `rm a`. If either answer is `destroys`, that
     answer is given back unchanged.
   - `eval r m` also hands over `r m`.
@@ -411,7 +411,7 @@ step 1, copied into this test file.
     with that answer's piece and `bash` as the command.
   - Otherwise it is `cannot-tell`, `unknown-command`, `bash`. `/bin/BASH` works alike.
 
-- [ ] **Step 4: the harmless table.** For every row, test one line using all its options
+- [x] **Step 4: the harmless table.** For every row, test one line using all its options
   and values, one unknown option, and one word too many where the row has a limit. Also
   test every bullet under the table. At least:
 
@@ -426,7 +426,7 @@ step 1, copied into this test file.
   A plain object would seem to hold `constructor` already. That is why the table is a
   `Map`.
 
-- [ ] **Step 5: patterns.** Give the word a `pattern` by hand:
+- [x] **Step 5: patterns.** Give the word a `pattern` by hand:
 
   | Words | Result |
   |---|---|
@@ -437,7 +437,7 @@ step 1, copied into this test file.
   | `l*` as the command | `cannot-tell`, `pattern` |
   | `uniq *.txt b` | `destroys` |
 
-- [ ] **Step 6:** run the test, coverage and lint commands for both source files. Expect
+- [x] **Step 6:** run the test, coverage and lint commands for both source files. Expect
   all to pass at 100%.
 
 **Done when** both of the spec's tables are in `command-tables.js` row for row, and every
