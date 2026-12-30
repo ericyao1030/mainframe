@@ -84,7 +84,7 @@ phase 2's spec could be written first.
 | `harmless` | `ls -la Music` | Run it straight away |
 | `cannot-tell` | `python game.py` | Say it cannot protect you, and ask. Every time |
 | `destroys` | `rm song.mp3` | Refuse. Nothing runs |
-| `not-finished` | `echo don't stop` | Refuse, and say what is missing. Nothing runs |
+| `not-finished` | `echo don't stop` | Refuse, and say what is wrong. Nothing runs |
 
 **"Not finished" is new (owner).** The architecture has three groups. When a quote
 is left open, a shell waits for more, and the next line typed would join onto the
@@ -119,6 +119,7 @@ would allow a little more but double what we test.
 | `not-finished` | `open-block` | `for starts something that this line never finishes. Put it all on one line.` |
 | `not-finished` | `ends-early` | `Something is missing after the last \|.` |
 | `not-finished` | `text-block` | `<< needs more than one line, and Mainframe runs one line at a time.` |
+| `not-finished` | `too-long` | `This line is too long for Mainframe to check, so nothing was run.` |
 | `not-finished` | `control-character` | `This line has a hidden character or a line break in it. Type it again as one line.` |
 
 The owner approved the first message for `deletes`, `overwrites`,
@@ -211,6 +212,13 @@ looks for a destroying command wherever a command could start:
 So `for f in *; do rm "$f"; done` and `echo "$(rm keep.txt)"` are both refused.
 `X=rm; $X song.mp3` asks, because nobody can say what `$X` is without running it.
 
+**A delete or overwrite that can be seen is refused (owner, during the build).**
+Text that is read again may look unfinished, as in `echo "$(rm keep.txt) isn't"` or
+`bash -c "rm keep.txt # don't"`. What was found in it still counts. If a `$(` or a
+backtick inside double quotes is not closed before the quote ends, the reader reads
+on to the end of the line, so `echo "$(cat "a.txt"; rm keep.txt)"` is refused too. **Rejected:**
+asking, because a hasty "yes" would delete the file.
+
 **Known mistakes, all on the safe side (builder's call):** `echo $(date) rm` is
 refused, because `rm` comes after `)`. `echo "$(echo "it's")"` is called not
 finished, because the reader does not follow quotes inside quotes.
@@ -224,10 +232,15 @@ finished, because the reader does not follow quotes inside quotes.
 | `open-block` | There are more openers than closers: `for`, `while`, `until` or `select` with `done`; `if` with `fi`; `case` with `esac`; `{` with `}`; `(` with `)`. All but `(` and `)` count only as whole words where a command could start |
 | `text-block` | The line uses `<<` |
 | `control-character` | The line holds a line break, a tab or another invisible control character |
+| `too-long` | The line has more than 1,000 characters. Its piece is empty |
+
+The length limit is the owner's, from the build: some very long lines could freeze
+the check. **Rejected:** asking, because a delete inside could then run. **Rejected:**
+no limit.
 
 Text that is read again, such as the words after `bash -c`, is not something the
-shell waits for. If that text is unfinished, it counts as `cannot-tell` with the
-reason `symbol`. **(builder's call)**
+shell waits for. If that text is unfinished and no delete or overwrite can be seen in
+it, it counts as `cannot-tell` with the reason `symbol`. **(builder's call)**
 
 An empty line, or only spaces, is `harmless`. There is nothing to run.
 
@@ -246,10 +259,10 @@ whose files we cannot list.
 | `truncate` | Always | `overwrites` |
 | `dd` | Any word starts with `of=` | `overwrites` |
 | `tee` | It has a file name with no `-a` or `--append` before it | `overwrites` |
-| `ln` | It has `-f` or `--force` | `overwrites` |
+| `ln` | It has `-f`, or a long option starting `--f` | `overwrites` |
 | `find` | It has `-delete` | `deletes` |
 | `find` | It has `-fprint`, `-fprint0`, `-fprintf` or `-fls` | `overwrites` |
-| `sed` | It has `-i`, `-I` or `--in-place` | `overwrites` |
+| `sed` | It has `-i`, `-I`, or a long option starting `--i` | `overwrites` |
 | `sort` | It has `-o`, or a long option starting `--o` | `overwrites` |
 | `uniq` | It has a second file name | `overwrites` |
 
@@ -266,10 +279,11 @@ whose files we cannot list.
   `RM keep.txt` really deleted a file on a Mac.
 - **Hiding behind another command.** After `sudo`, `doas`, `command`, `builtin`,
   `exec`, `env`, `nohup`, `nice`, `time`, `xargs`, `noglob`, `nocorrect`, `repeat`,
-  `coproc` or `function`, every later word is checked as if a command started there. The same is true after
+  `coproc`, `function` or a lone `-`, every later word is checked as if a command started there. The same is true after
   `find`'s `-exec`, `-execdir`, `-ok` and `-okdir`. So `ls | xargs rm` and
   `sudo rm song.mp3` are refused, and `sudo ls` asks.
-- **Text handed to a shell.** For `sh`, `bash`, `zsh`, `dash`, `ksh` and `eval`,
+- **Text handed to a shell.** For `sh`, `bash`, `zsh`, `dash`, `ksh`, `eval` and
+  `env` (whose `-S` splits its text into a command),
   each word after the command is read again as its own line. For `eval`, all the
   words joined together are read too. If that finds a delete or overwrite, the line
   is refused. Otherwise it asks.
@@ -394,7 +408,8 @@ These are fixed here so the parts can be built at the same time.
 **`readLine(line)`** gives back
 `{ problem, commands, overwrites, symbols, appends }`.
 - `problem` is `null`, or `{ reason, piece }` for an unfinished line. Then the
-  other four do not matter.
+  other four hold what was found before or despite it. They matter only for text
+  that is read again. For `control-character` and `too-long` they are empty.
 - `commands` is a list of `{ words, at }`. Each word is
   `{ text, quoted, pattern, at }`. `text` has its quotes removed. `quoted` is true
   if any part was quoted. `pattern` is `'none'`, `'start'` or `'later'`.
@@ -515,6 +530,13 @@ while this was written, and each deleted or overwrote a file in at least one.
 | `truncate -s 0 keep.txt` * | `destroys` |
 | `sed -n -i.bak p keep.txt` * | `destroys` |
 | `cp a.txt new.txt` | `destroys` |
+| `echo "$(rm keep.txt) isn't"` | `destroys` |
+| `bash -c "rm keep.txt # don't"` | `destroys` |
+| `echo "$(cat "a.txt"; rm keep.txt)"` | `destroys` |
+| `- rm keep.txt` | `destroys` |
+| `env -S "rm keep.txt"` | `destroys` |
+| `ln --forc a b` | `destroys` |
+| `sed --in-pl p a` | `destroys` |
 | `=rm keep.txt` * | `cannot-tell` |
 | `ls *(e:'rm keep.txt':)` * | `cannot-tell` |
 | `sort *` * | `cannot-tell` |

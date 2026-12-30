@@ -129,6 +129,21 @@ Approved by approving this plan.
 - **`cd ..` is judged but not run in T6**, because it names a folder outside the
   temporary one.
 
+### Added after the wave 1 review (owner, 30 December 2026)
+
+The spec now holds these. They change T1, T2 and T3 before wave 1 is committed, and
+T5.
+
+- A delete or overwrite seen in text read again is refused, even if that text looks
+  unfinished. `readLine` keeps what it found when there is a problem.
+- A line over 1,000 characters is `not-finished`, reason `too-long`.
+- A lone `-`, `env -S`, and shortened `--force` and `--in-place` are refused.
+- T5: when reading text again, `destroys` beats `not-finished`. For the whole line,
+  `not-finished` still wins.
+- T5: within one check, remember the answer for each text read again, so that
+  `sudo eval ` typed 20 times answers at once. Test that it does.
+- T5: the tricky list now has 68 lines, not 61.
+
 ## Tasks and waves
 
 | Task | Its one result | Needs | Files |
@@ -507,7 +522,7 @@ No code, so no test. The check is a search.
   ```js
   const check = (line, changedNames = []) => checkLine(line, { changedNames });
   test('the lists are complete', () => {
-    assert.equal(trickyLines.length, 61);
+    assert.equal(trickyLines.length, 68);
     assert.equal(harmlessLines.length, 18);
   });
   for (const [line, answer] of trickyLines) {
