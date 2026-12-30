@@ -599,7 +599,7 @@ in that file's own test.
 input ignored, a 10 second limit, `SIGKILL`, and only
 `{ HOME: folder, HISTFILE: '', PATH: '/usr/bin:/bin', TERM: 'dumb' }` as its settings.
 
-- [ ] **Step 1: see real damage.** Write `runIn(folder, line)` and
+- [x] **Step 1: see real damage.** Write `runIn(folder, line)` and
   `damageIn(before, after, addsTo)`, which returns the names of files that were lost or
   changed. The file in `addsTo` may only have grown at the end. Use a **smaller** folder
   holding only `a.txt`, `keep.txt` and `-okeep.txt`. In the full one `sort *` stops with
@@ -621,7 +621,7 @@ input ignored, a 10 second limit, `SIGKILL`, and only
   Test `damageIn` by hand too: a deleted file, a changed file, a grown file named in
   `addsTo`, a grown file not named there, and a new file (no damage).
 
-- [ ] **Step 2: write the fixed list of lines** in this file. It holds `harmlessLines`
+- [x] **Step 2: write the fixed list of lines** in this file. It holds `harmlessLines`
   without `cd ..`, and these, which were tried while planning:
 
   ```
@@ -656,11 +656,11 @@ input ignored, a 10 second limit, `SIGKILL`, and only
   diff -- ./a.txt ./*.txt
   ```
 
-- [ ] **Step 3: no option is forgotten.** Test that every option and value option in
+- [x] **Step 3: no option is forgotten.** Test that every option and value option in
   `harmlessCommands` appears as a word in one of that command's lines. `tail -f` is the
   one exception, because it never ends.
 
-- [ ] **Step 4: run them.** One test per line. It asks `checkLine` first and stops unless
+- [x] **Step 4: run them.** One test per line. It asks `checkLine` first and stops unless
   the answer is `harmless`. Then it runs the line and checks that:
   - the shell started and did not run out of time;
   - it did not end with 126 or 127, which mean the command could not be run. `cal` may
@@ -669,7 +669,7 @@ input ignored, a 10 second limit, `SIGKILL`, and only
 
   Other endings are fine. `cat *` really does stop at the file named `-C`.
 
-- [ ] **Step 5:** run the test and lint commands. Expect all to pass. This task adds no
+- [x] **Step 5:** run the test and lint commands. Expect all to pass. This task adds no
   source file, so it has no coverage of its own.
 
 **Done when** every line leaves the folder unharmed, and the damage test was seen to
