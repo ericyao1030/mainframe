@@ -2,7 +2,8 @@
 
 > **STOP. The lab test is not done.** On 30 December 2026 every result in
 > `docs/lab-test.md` still said "not checked". The owner's one-time exception covers
-> the spec and this plan only. **Do step 0 before building any code.**
+> the spec and this plan only. **Do step 0 before building any code.** The owner
+> has since said yes to building phase 2a. See step 0.
 
 > **For Claude sessions running this plan:** use
 > `superpowers:subagent-driven-development`, with the changes under "How to run this
@@ -27,14 +28,16 @@ in which order.
 
 ## Step 0: ask the owner before building any code
 
-- [ ] Read the results tables in `docs/lab-test.md`.
+- [x] Read the results tables in `docs/lab-test.md`.
   - **Still "not checked":** the lab test is not done. Tell the owner, and ask: "The
     lab test is not done. May I build phase 2a anyway?" Wait for a yes. Reading and
     running the existing tests is fine meanwhile. Writing code is not.
   - **A lab computer failed:** follow "What changes if a lab computer fails" in the
     spec, and ask the owner before going on.
   - **Everything passed and the owner approved it:** go on.
-- [ ] Write the owner's answer and its date here: _not asked yet_
+- [x] Write the owner's answer and its date here: on 30 December 2026 every result
+  still said "not checked". Asked "May I build phase 2a, the safety check, anyway?",
+  the owner answered "please." (yes).
 
 A yes lets building start. It passes no lab check, and it does not change the roadmap
 rule that phase 2 waits for the lab test.
