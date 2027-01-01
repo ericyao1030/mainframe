@@ -144,14 +144,18 @@ accident. **(builder's call)**
 **Limit:** Mainframe checks only what goes through its input line. Once `nano`
 or a script is running, keys go straight to that program.
 
-### The safety check sorts every line into three groups
+### The safety check sorts every line into four groups
 
 | Group | Example | What happens |
 |---|---|---|
 | Known to be harmless | `ls`, `cd Music` | Runs straight away |
 | Known to delete or overwrite | `rm song.mp3` | Lists the affected files, then asks |
 | Cannot tell | `python game.py` | Says it cannot protect you, then asks |
+| Not finished | `echo don't stop` | Says what is missing. Nothing runs |
 
+- A line that leaves a quote or a loop open is refused, because the shell would
+  wait and join the next line onto it. **Rejected:** asking, because a "yes" would
+  leave the shell stuck.
 - A command is harmless only if it is on Mainframe's list **and** every option
   used is one Mainframe knows. Everything else is "cannot tell".
   **Rejected:** a list of dangerous commands only, because anything missing from

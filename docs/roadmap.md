@@ -97,7 +97,7 @@ account can reach. It cannot yet delete or overwrite.
 **Included**
 - The input line, the output and the real shell. Folder changes carry over, and
   full-screen programs such as `nano` work.
-- The safety check, sorting every line into its three groups:
+- The safety check, sorting every line into its groups:
   - `ls` runs straight away.
   - `python game.py` says Mainframe cannot protect you, then asks.
   - `rm song.mp3` is refused, with a message that deleting is not ready yet.
@@ -110,8 +110,9 @@ account can reach. It cannot yet delete or overwrite.
 **Left for later:** listing affected files and the trash (3), friendly words (4),
 and any styling beyond readable (6).
 
-**If the spec turns out too big,** split it into the safety check on its own and
-then the shell. The safety check comes first.
+**Split in two.** Phase 2a is the safety check on its own
+(`docs/specs/phase-2a-safety-check.md`). Phase 2b is the window and the shell, with
+its own spec. 2a comes first. Phase 2 is finished when both are.
 
 **Done when**
 - Normal harmless commands work as typed, in `zsh` on Mac and `bash` on Linux.
